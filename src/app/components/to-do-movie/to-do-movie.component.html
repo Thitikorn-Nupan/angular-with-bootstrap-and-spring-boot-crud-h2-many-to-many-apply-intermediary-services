@@ -1,0 +1,57 @@
+<ng-container *ngIf="data">
+  <div class="mt-4">
+    <dynamic-table
+      [tableTitle]="tableTitle"
+      [data]="data"
+      [headerColumns]="headerColumns"
+      (editEvent)="setEditEvent($event)"
+      (removeEvent)="setRemoveEvent($event)"
+      (getData)="setInitialData($event)">
+    </dynamic-table>
+  </div>
+</ng-container>
+
+<ng-container *ngIf="formGroupCreate">
+  <div class="mt-4">
+    <dynamic-validation-form
+      [hidden]="enableFormEdit"
+      [closeAble]="false"
+      [formTitle]="formTitleCreate"
+      [formGroup]="formGroupCreate"
+      [dynamicValidationsForm]="dynamicValidationsFormCreate"
+      (getFormGroup)="setInitialFormGroupCreate($event)"
+      (submitEvent)="setSubmitEventFormGroupCreate()"
+      (clearEvent)="setClearEventFormGroupCreate()">
+    </dynamic-validation-form>
+  </div>
+</ng-container>
+
+<ng-container *ngIf="formGroupEdit">
+  <div class="mt-4">
+    <!--
+      Note [hidden] attribute is all components you created
+      it's working like created component then hidden it , all process worked but you can't see
+    -->
+    <dynamic-validation-form
+      [hidden]="!enableFormEdit"
+      [closeAble]="closeAbleFormEdit"
+      [formTitle]="formTitleEdit"
+      [formGroup]="formGroupEdit"
+      [dynamicValidationsForm]="dynamicValidationsFormEdit"
+      (getFormGroup)="setInitialFormGroupEdit($event)"
+      (closeEvent)="setCloseEventFormGroupEdit()"
+      (submitEvent)="setSubmitEventFormGroupEdit()"
+      (clearEvent)="setClearEventFormGroupEdit()">
+    </dynamic-validation-form>
+  </div>
+</ng-container>
+
+
+<dynamic-dialog-confirm
+  [visible]="visibleDialog"
+  [cancelAble]="cancelAbleDialog"
+  [dynamicDialogConfirm]="dynamicDialogConfirm"
+  (cancelEvent)="setCancelEventDialogConfirm()"
+  (closeEvent)="setCloseEventDialogConfirm()"
+  (okEvent)="setOkEventDialogConfirm()">
+</dynamic-dialog-confirm>

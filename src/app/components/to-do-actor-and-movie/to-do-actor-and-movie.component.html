@@ -1,0 +1,42 @@
+<ng-container *ngIf="data">
+  <div class="mt-4">
+    <dynamic-table
+      [tableTitle]="tableTitle"
+      [data]="data"
+      [subData]="subData"
+      [headerColumns]="headerColumns"
+      [subHeaderColumns]="subHeaderColumns"
+      [dataId]="dataId"
+      [enableNestedTable]="enableNestedTable"
+      [defaultOptionalAction]="false"
+      (treeTableEvent)="setTreeTableEvent($event)"
+      (closeTreeTableEvent)="setCloseTreeTableEvent()"
+      (getData)="setInitialData($event)">
+    </dynamic-table>
+  </div>
+</ng-container>
+
+
+<ng-container *ngIf="formGroupCreate">
+  <div class="mt-4">
+    <dynamic-validation-form
+      [closeAble]="false"
+      [formTitle]="formTitleCreate"
+      [formGroup]="formGroupCreate"
+      [dynamicValidationsForm]="dynamicValidationsFormCreate"
+      (getFormGroup)="setInitialFormGroupCreate($event)"
+      (submitEvent)="setSubmitEventFormGroupCreate()"
+      (clearEvent)="setClearEventFormGroupCreate()">
+    </dynamic-validation-form>
+  </div>
+</ng-container>
+
+
+<dynamic-dialog-confirm
+  [visible]="visibleDialog"
+  [cancelAble]="cancelAbleDialog"
+  [dynamicDialogConfirm]="dynamicDialogConfirm"
+  (cancelEvent)="setCancelEventDialogConfirm()"
+  (closeEvent)="setCloseEventDialogConfirm()"
+  (okEvent)="setOkEventDialogConfirm()">
+</dynamic-dialog-confirm>

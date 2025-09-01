@@ -1,0 +1,19 @@
+import {Actor} from "./actor";
+
+export class Movie {
+  public mid? : string
+  public title? : string
+  public categories? : string
+  public rate? : number
+  public year? : string
+  public actors? :Actor[]
+
+  constructor(mid?: string, title?: string, categories?: string, rate?: number, year?: string, actors?: Actor[]) {
+    this.mid = mid;
+    this.title = title;
+    this.categories = categories;
+    this.rate = rate;
+    this.year = year;
+    this.actors = actors;
+  }
+}

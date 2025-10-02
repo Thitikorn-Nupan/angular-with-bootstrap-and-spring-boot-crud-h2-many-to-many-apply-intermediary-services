@@ -36,7 +36,6 @@ export class ToDoActorAndMovieComponent  implements OnInit ,AfterViewInit  {
   protected cancelAbleDialog!: boolean ;
   protected dynamicDialogConfirm! :DynamicDialogConfirm
 
-  private isRemoveMode! : {id: string, typeConfirm:boolean}
 
   constructor(private actorHttpService: ActorHttpService,private movieHttpService: MovieHttpService,private actorMovieHttpService:ActorMovieHttpService) {}
 
@@ -49,7 +48,6 @@ export class ToDoActorAndMovieComponent  implements OnInit ,AfterViewInit  {
   ngAfterViewInit(): void {
     this.loadData()
   }
-
 
   // ************** Tree Table
   private setupTreeTable() {
@@ -73,7 +71,6 @@ export class ToDoActorAndMovieComponent  implements OnInit ,AfterViewInit  {
     this.data = $event // bind data
   }
 
-
   protected setTreeTableEvent($event: any) {
     this.dataId.value = $event.aid // store uuid of student then search uuid of student with stUuid of project
     this.enableNestedTable = true
@@ -83,6 +80,7 @@ export class ToDoActorAndMovieComponent  implements OnInit ,AfterViewInit  {
   protected setCloseTreeTableEvent() {
     this.enableNestedTable = false
   }
+
 
 
   // ************** Validation Form Create
@@ -160,18 +158,13 @@ export class ToDoActorAndMovieComponent  implements OnInit ,AfterViewInit  {
 
   protected setOkEventDialogConfirm() {
     this.visibleDialog = false
-    if (this.isRemoveMode.typeConfirm) {
-
-    }
   }
 
   protected setCloseEventDialogConfirm() {
-    console.log('get close')
     this.visibleDialog = false
   }
 
   protected setCancelEventDialogConfirm() {
-    console.log('get cancel')
     this.visibleDialog = false
   }
 }

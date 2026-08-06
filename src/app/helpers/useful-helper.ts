@@ -1,10 +1,9 @@
 import {HeaderColumn} from "../intermediary/entities/header-column";
 
 export class UsefulHelper {
-
   // ************** Helpers Create Dynamic Columns
   public static convertObjectToHeaderColumns(object: any, ignoreKeys: string[]): HeaderColumn[] {
-    let headerColumns = []
+    const headerColumns = []
     const objectKeys = Object.keys(object)
     for (let key of objectKeys) {
       if (ignoreKeys.indexOf(key) === -1) {
@@ -18,5 +17,4 @@ export class UsefulHelper {
 
     return headerColumns
   }
-
 }

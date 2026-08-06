@@ -37,7 +37,7 @@ export class ToDoMovieComponent implements OnInit ,AfterViewInit{
 
   private isRemoveMode! : {id: string, typeConfirm:boolean}
 
-  constructor(private movieHttpService:MovieHttpService) {}
+  constructor(private readonly movieHttpService:MovieHttpService) {}
 
   ngOnInit(): void {
     this.setupTreeTable()
@@ -46,12 +46,12 @@ export class ToDoMovieComponent implements OnInit ,AfterViewInit{
     this.setUpDialog()
   }
 
-  ngAfterViewInit() {
+  ngAfterViewInit() : void {
     this.loadData()
   }
 
   // ************** Tree Table
-  private setupTreeTable() {
+  private setupTreeTable() : void {
     this.tableTitle = 'Movies'
     this.headerColumns = UsefulHelper.convertObjectToHeaderColumns(new Movie(),["actors"])
   }
@@ -60,11 +60,11 @@ export class ToDoMovieComponent implements OnInit ,AfterViewInit{
     this.movieHttpService.getSelectAll().subscribe((data: any) => this.data = data)
   }
 
-  protected setInitialData($event: any[]) {
+  protected setInitialData($event: any[]) : void {
     this.data = $event // bind data
   }
 
-  protected setEditEvent($event : any) {
+  protected setEditEvent($event : any) : void {
     this.formGroupEdit.patchValue({
       mid: $event.mid,
       title: $event.title,
@@ -75,7 +75,7 @@ export class ToDoMovieComponent implements OnInit ,AfterViewInit{
     this.enableFormEdit = true
   }
 
-  protected setRemoveEvent($event : any) {
+  protected setRemoveEvent($event : any) : void {
     this.isRemoveMode = {
       id:$event.mid,
       typeConfirm : true
@@ -89,7 +89,7 @@ export class ToDoMovieComponent implements OnInit ,AfterViewInit{
   }
 
   // ************** Validation Form Create
-  private setUpValidateFormCreate() {
+  private setUpValidateFormCreate() : void {
     this.formTitleCreate = 'Validation Form Create';
     this.formGroupCreate = new FormGroup({})
     this.dynamicValidationsFormCreate = [
@@ -148,19 +148,14 @@ export class ToDoMovieComponent implements OnInit ,AfterViewInit{
     ]
   }
 
-  protected setInitialFormGroupCreate($event: FormGroup) {
+  protected setInitialFormGroupCreate($event: FormGroup) : void {
     this.formGroupCreate = $event;
   }
 
-  protected setSubmitEventFormGroupCreate() {
+  protected setSubmitEventFormGroupCreate() : void {
     if (this.formGroupCreate.valid) {
       const values = this.formGroupCreate.value
-      const movie = new Movie()
-      movie.mid = values['mid']
-      movie.year = values['year']
-      movie.title = values['title']
-      movie.categories = values['categories']
-      movie.rate = values['rate']
+      const movie = this.setMovie(values);
       this.movieHttpService.postSaveOne(movie).subscribe(res => {
         if (res) {
           this.loadData()
@@ -183,13 +178,23 @@ export class ToDoMovieComponent implements OnInit ,AfterViewInit{
     }
   }
 
-  protected setClearEventFormGroupCreate() {
+  private setMovie(values: any) : Movie   {
+    const movie = new Movie()
+    movie.mid = values['mid']
+    movie.year = values['year']
+    movie.title = values['title']
+    movie.categories = values['categories']
+    movie.rate = values['rate']
+    return movie;
+  }
+
+  protected setClearEventFormGroupCreate() : void {
     this.formGroupCreate.reset()
   }
 
 
   // ************** Validation Form Edit
-  private setUpValidateFormEdit() {
+  private setUpValidateFormEdit() : void {
     this.formTitleEdit = 'Validation Form Edit';
     this.formGroupEdit = new FormGroup({})
     this.dynamicValidationsFormEdit = [
@@ -250,23 +255,18 @@ export class ToDoMovieComponent implements OnInit ,AfterViewInit{
 
   }
 
-  protected setInitialFormGroupEdit($event: FormGroup) {
+  protected setInitialFormGroupEdit($event: FormGroup) : void {
     this.formGroupEdit = $event;
   }
 
-  protected setCloseEventFormGroupEdit() {
+  protected setCloseEventFormGroupEdit() : void {
     this.enableFormEdit = false
   }
 
-  protected setSubmitEventFormGroupEdit() {
+  protected setSubmitEventFormGroupEdit() : void {
     if (this.formGroupEdit.valid) {
       const values = this.formGroupEdit.value
-      const movie = new Movie()
-      movie.mid = values['mid']
-      movie.year = values['year']
-      movie.title = values['title']
-      movie.categories = values['categories']
-      movie.rate = values['rate']
+      const movie = this.setMovie(values);
       this.movieHttpService.putEditOne(movie).subscribe(res => {
         if (res) {
           this.loadData()
@@ -289,7 +289,7 @@ export class ToDoMovieComponent implements OnInit ,AfterViewInit{
     }
   }
 
-  protected setClearEventFormGroupEdit() {
+  protected setClearEventFormGroupEdit() : void {
     this.formGroupEdit.patchValue({
       title: null,
       categories: null,
@@ -301,12 +301,12 @@ export class ToDoMovieComponent implements OnInit ,AfterViewInit{
 
 
   // ************** Dialog
-  private setUpDialog(){
+  private setUpDialog() : void{
     this.visibleDialog = false;
     this.cancelAbleDialog = true;
   }
 
-  protected setOkEventDialogConfirm() {
+  protected setOkEventDialogConfirm() : void {
     this.visibleDialog = false
     if (this.isRemoveMode.typeConfirm) {
       this.movieHttpService.deleteDeleteOneByPk(this.isRemoveMode.id).subscribe(res => {
@@ -320,11 +320,11 @@ export class ToDoMovieComponent implements OnInit ,AfterViewInit{
     }
   }
 
-  protected setCloseEventDialogConfirm() {
+  protected setCloseEventDialogConfirm() : void {
     this.visibleDialog = false
   }
 
-  protected setCancelEventDialogConfirm() {
+  protected setCancelEventDialogConfirm() : void {
     this.visibleDialog = false
   }
 

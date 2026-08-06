@@ -43,7 +43,7 @@ export class ToDoActorComponent implements OnInit , AfterViewInit{
 
   private isRemoveMode! : {id: string, typeConfirm:boolean}
 
-  constructor(private actorHttpService : ActorHttpService) {}
+  constructor(private readonly actorHttpService : ActorHttpService) {}
 
   ngOnInit(): void {
     this.setupTreeTable()
@@ -57,7 +57,7 @@ export class ToDoActorComponent implements OnInit , AfterViewInit{
   }
 
   // ************** Tree Table
-  private setupTreeTable() {
+  private setupTreeTable() : void {
     this.tableTitle = 'Actor Has Many Movies'
     this.headerColumns = UsefulHelper.convertObjectToHeaderColumns(new Actor(),["movies"])
     this.subHeaderColumns = UsefulHelper.convertObjectToHeaderColumns(new Movie(),["actors"])
@@ -74,11 +74,11 @@ export class ToDoActorComponent implements OnInit , AfterViewInit{
     this.actorHttpService.getSelectOneIncludeRelationByPk(aid).subscribe((data : any) => this.subData = data.movies)
   }
 
-  protected setInitialData($event: any[]) {
+  protected setInitialData($event: any[]) : void {
     this.data = $event // bind data
   }
 
-  protected setEditEvent($event : any) {
+  protected setEditEvent($event : any) : void {
     this.formGroupEdit.patchValue({
       aid: $event.aid,
       fullName: $event.fullName,
@@ -88,7 +88,7 @@ export class ToDoActorComponent implements OnInit , AfterViewInit{
     this.enableFormEdit = true
   }
 
-  protected setRemoveEvent($event : any) {
+  protected setRemoveEvent($event : any) : void {
     this.isRemoveMode = {
       id:$event.aid,
       typeConfirm : true
@@ -101,20 +101,20 @@ export class ToDoActorComponent implements OnInit , AfterViewInit{
     }
   }
 
-  protected setTreeTableEvent($event: any) {
+  protected setTreeTableEvent($event: any) : void {
     this.dataId.value = $event.aid // store uuid of student then search uuid of student with stUuid of project
     this.enableNestedTable = true
     this.loadSubData(this.dataId.value)
   }
 
-  protected setCloseTreeTableEvent() {
+  protected setCloseTreeTableEvent() : void {
     this.enableNestedTable = false
   }
 
 
 
   // ************** Validation Form Create
-  private setUpValidateFormCreate() {
+  private setUpValidateFormCreate() : void {
     this.formTitleCreate = 'Validation Form Create';
     this.formGroupCreate = new FormGroup({})
     this.dynamicValidationsFormCreate = [
@@ -162,18 +162,14 @@ export class ToDoActorComponent implements OnInit , AfterViewInit{
     ]
   }
 
-  protected setInitialFormGroupCreate($event: FormGroup) {
+  protected setInitialFormGroupCreate($event: FormGroup) : void {
     this.formGroupCreate = $event;
   }
 
-  protected setSubmitEventFormGroupCreate() {
+  protected setSubmitEventFormGroupCreate() : void {
     if (this.formGroupCreate.valid) {
       const values = this.formGroupCreate.value
-      const actor = new Actor()
-      actor.aid = values['aid']
-      actor.fullName = values['fullName']
-      actor.born = values['born']
-      actor.contact = values['contact']
+      const actor = this.setActor(values);
       this.actorHttpService.postSaveOne(actor).subscribe((res) => {
         if (res) {
           this.loadData()
@@ -196,14 +192,14 @@ export class ToDoActorComponent implements OnInit , AfterViewInit{
     }
   }
 
-  protected setClearEventFormGroupCreate() {
+  protected setClearEventFormGroupCreate() : void {
     this.formGroupCreate.reset()
   }
 
 
 
   // ************** Validation Form Edit
-  private setUpValidateFormEdit() {
+  private setUpValidateFormEdit() : void {
     this.formTitleEdit = 'Validation Form Edit';
     this.formGroupEdit = new FormGroup({})
     this.dynamicValidationsFormEdit = [
@@ -252,22 +248,18 @@ export class ToDoActorComponent implements OnInit , AfterViewInit{
     ]
   }
 
-  protected setInitialFormGroupEdit($event: FormGroup) {
+  protected setInitialFormGroupEdit($event: FormGroup) : void {
     this.formGroupEdit = $event;
   }
 
-  protected setCloseEventFormGroupEdit() {
+  protected setCloseEventFormGroupEdit() : void {
     this.enableFormEdit = false
   }
 
-  protected setSubmitEventFormGroupEdit() {
+  protected setSubmitEventFormGroupEdit() : void {
     if (this.formGroupEdit.valid) {
       const values = this.formGroupEdit.value
-      const actor = new Actor()
-      actor.aid = values['aid']
-      actor.fullName = values['fullName']
-      actor.born = values['born']
-      actor.contact = values['contact']
+      const actor = this.setActor(values);
       this.actorHttpService.putEditOne(actor).subscribe(res => {
         if (res) {
           this.loadData()
@@ -290,7 +282,16 @@ export class ToDoActorComponent implements OnInit , AfterViewInit{
     }
   }
 
-  protected setClearEventFormGroupEdit() {
+  private setActor(values: any) : Actor {
+    const actor = new Actor()
+    actor.aid = values['aid']
+    actor.fullName = values['fullName']
+    actor.born = values['born']
+    actor.contact = values['contact']
+    return actor;
+  }
+
+  protected setClearEventFormGroupEdit() : void {
     this.formGroupEdit.patchValue({
       fullName: null,
       born: null,
@@ -301,13 +302,13 @@ export class ToDoActorComponent implements OnInit , AfterViewInit{
 
 
   // ************** Dialog
-  private setUpDialog(){
+  private setUpDialog() : void {
     this.visibleDialog = false;
     this.cancelAbleDialog = true;
 
   }
 
-  protected setOkEventDialogConfirm() {
+  protected setOkEventDialogConfirm() : void {
     this.visibleDialog = false
     if (this.isRemoveMode.typeConfirm) {
       this.actorHttpService.deleteDeleteOneByPk(this.isRemoveMode.id).subscribe(res => {
@@ -321,13 +322,11 @@ export class ToDoActorComponent implements OnInit , AfterViewInit{
     }
   }
 
-  protected setCloseEventDialogConfirm() {
-    console.log('get close')
+  protected setCloseEventDialogConfirm() : void {
     this.visibleDialog = false
   }
 
-  protected setCancelEventDialogConfirm() {
-    console.log('get cancel')
+  protected setCancelEventDialogConfirm() : void {
     this.visibleDialog = false
   }
 

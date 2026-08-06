@@ -6,7 +6,6 @@ export class Actor {
   public born? : string
   public contact? : string
   public movies? : Movie[]
-
   constructor(aid?: string, fullName?: string, born?: string, contact?: string, movies?: Movie[]) {
     this.aid = aid;
     this.fullName = fullName;

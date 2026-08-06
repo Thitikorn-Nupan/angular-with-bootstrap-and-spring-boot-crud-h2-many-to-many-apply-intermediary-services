@@ -21,16 +21,15 @@ export class DynamicDialogConfirmComponent  {
   @Output()
   public cancelEvent: EventEmitter<any> = new EventEmitter();
 
-
-  protected onOk() {
+  protected onOk() : void {
     this.okEvent.emit()
   }
 
-  protected onClose() {
+  protected onClose() : void {
     this.closeEvent.emit()
   }
 
-  protected onCancel() {
+  protected onCancel() : void {
     this.cancelEvent.emit()
   }
 }

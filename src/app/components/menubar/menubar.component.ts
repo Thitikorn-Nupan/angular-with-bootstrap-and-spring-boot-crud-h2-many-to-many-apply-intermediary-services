@@ -16,7 +16,7 @@ export class MenubarComponent implements OnInit {
   ]
   protected id! : number
 
-  constructor(private router: Router ) {}
+  constructor(private readonly router: Router ) {}
 
   ngOnInit(): void {
     // way to get current route
@@ -29,7 +29,7 @@ export class MenubarComponent implements OnInit {
     });
   }
 
-  protected onClick(id : number) {
+  protected onClick(id : number) : void {
     this.id = id
   }
 }

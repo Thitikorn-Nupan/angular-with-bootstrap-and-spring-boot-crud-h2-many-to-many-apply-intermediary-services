@@ -37,7 +37,7 @@ export class ToDoActorAndMovieComponent  implements OnInit ,AfterViewInit  {
   protected dynamicDialogConfirm! :DynamicDialogConfirm
 
 
-  constructor(private actorHttpService: ActorHttpService,private movieHttpService: MovieHttpService,private actorMovieHttpService:ActorMovieHttpService) {}
+  constructor(private readonly actorHttpService: ActorHttpService,private readonly movieHttpService: MovieHttpService,private actorMovieHttpService:ActorMovieHttpService) {}
 
   ngOnInit(): void {
     this.setupTreeTable()
@@ -50,7 +50,7 @@ export class ToDoActorAndMovieComponent  implements OnInit ,AfterViewInit  {
   }
 
   // ************** Tree Table
-  private setupTreeTable() {
+  private setupTreeTable() : void  {
     this.tableTitle = 'Actor Has Many Movies That Not In'
     this.headerColumns = UsefulHelper.convertObjectToHeaderColumns(new Actor(),["movies"])
     this.subHeaderColumns = UsefulHelper.convertObjectToHeaderColumns(new Movie(),["actors"])
@@ -67,24 +67,24 @@ export class ToDoActorAndMovieComponent  implements OnInit ,AfterViewInit  {
     this.movieHttpService.getSelectAllNotInAid(aid).subscribe(data => (this.subData = data))
   }
 
-  protected setInitialData($event: any[]) {
+  protected setInitialData($event: any[]) : void  {
     this.data = $event // bind data
   }
 
-  protected setTreeTableEvent($event: any) {
+  protected setTreeTableEvent($event: any) : void  {
     this.dataId.value = $event.aid // store uuid of student then search uuid of student with stUuid of project
     this.enableNestedTable = true
     this.loadSubData(this.dataId.value)
   }
 
-  protected setCloseTreeTableEvent() {
+  protected setCloseTreeTableEvent() : void  {
     this.enableNestedTable = false
   }
 
 
 
   // ************** Validation Form Create
-  private setUpValidateFormCreate() {
+  private setUpValidateFormCreate() : void  {
     this.formTitleCreate = 'Validation Form Create';
     this.formGroupCreate = new FormGroup({})
     this.dynamicValidationsFormCreate = [
@@ -110,11 +110,11 @@ export class ToDoActorAndMovieComponent  implements OnInit ,AfterViewInit  {
     ]
   }
 
-  protected setInitialFormGroupCreate($event: FormGroup) {
+  protected setInitialFormGroupCreate($event: FormGroup) : void  {
     this.formGroupCreate = $event;
   }
 
-  protected setSubmitEventFormGroupCreate() {
+  protected setSubmitEventFormGroupCreate() : void  {
     if (this.formGroupCreate.valid) {
       const values = this.formGroupCreate.value
       const aid = values['aid']
@@ -144,27 +144,26 @@ export class ToDoActorAndMovieComponent  implements OnInit ,AfterViewInit  {
     }
   }
 
-  protected setClearEventFormGroupCreate() {
+  protected setClearEventFormGroupCreate() : void  {
     this.formGroupCreate.reset()
   }
 
 
-
   // ************** Dialog
-  private setUpDialog(){
+  private setUpDialog() : void {
     this.visibleDialog = false;
     this.cancelAbleDialog = true;
   }
 
-  protected setOkEventDialogConfirm() {
+  protected setOkEventDialogConfirm() : void  {
     this.visibleDialog = false
   }
 
-  protected setCloseEventDialogConfirm() {
+  protected setCloseEventDialogConfirm() : void  {
     this.visibleDialog = false
   }
 
-  protected setCancelEventDialogConfirm() {
+  protected setCancelEventDialogConfirm() : void  {
     this.visibleDialog = false
   }
 }

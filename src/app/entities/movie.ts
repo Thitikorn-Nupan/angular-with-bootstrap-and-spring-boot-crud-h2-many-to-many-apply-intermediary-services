@@ -7,7 +7,6 @@ export class Movie {
   public rate? : number
   public year? : string
   public actors? :Actor[]
-
   constructor(mid?: string, title?: string, categories?: string, rate?: number, year?: string, actors?: Actor[]) {
     this.mid = mid;
     this.title = title;
